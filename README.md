@@ -41,9 +41,9 @@ com.example.spaceships
 
 - [x] Database schema managed with Flyway
 - [x] Spaceship entity and repository
-- [ ] CRUD endpoints with pagination
-- [ ] Search by name
-- [ ] Centralized exception handling
+- [x] CRUD endpoints with pagination
+- [x] Search by name
+- [x] Centralized exception handling
 - [ ] Caching
 - [ ] Logging aspect for negative IDs
 - [ ] Unit and integration tests
