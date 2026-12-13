@@ -43,7 +43,7 @@ com.example.spaceships
 - [x] Spaceship entity and repository
 - [x] CRUD endpoints with pagination
 - [x] Search by name
-- [x] Centralized exception handling
+- [] Centralized exception handling
 - [ ] Caching
 - [ ] Logging aspect for negative IDs
 - [ ] Unit and integration tests
@@ -54,4 +54,15 @@ com.example.spaceships
 ```bash
 ./mvnw test
 ```
+
+## API endpoints
+
+| Method | URL | Description |
+|---|---|---|
+| GET | `/api/spaceships?page=0&size=10` | List ships (paginated) |
+| GET | `/api/spaceships/{id}` | Get a ship by id |
+| GET | `/api/spaceships/search?name=wing` | Search ships by name |
+| POST | `/api/spaceships` | Create a ship |
+| PUT | `/api/spaceships/{id}` | Update a ship |
+| DELETE | `/api/spaceships/{id}` | Delete a ship |
 
