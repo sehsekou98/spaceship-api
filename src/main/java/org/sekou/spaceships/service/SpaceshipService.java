@@ -5,6 +5,9 @@ import org.sekou.spaceships.dto.SpaceshipResponse;
 import org.sekou.spaceships.exception.SpaceshipNotFoundException;
 import org.sekou.spaceships.model.Spaceship;
 import org.sekou.spaceships.repository.SpaceshipRepository;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.CachePut;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -23,6 +26,7 @@ public class SpaceshipService {
         return repository.findAll(pageable).map(SpaceshipResponse::from);
     }
     @Transactional(readOnly = true)
+    @Cacheable(cacheNames = "spaceships", key = "#id")
     public SpaceshipResponse findById(Long id){
         return repository.findById(id)
                 .map(SpaceshipResponse::from)
@@ -44,6 +48,7 @@ public class SpaceshipService {
     }
 
     @Transactional
+    @CachePut(cacheNames = "spaceships", key = "#id")
     public SpaceshipResponse update(Long id, SpaceshipRequest request){
         Spaceship ship = repository.findById(id)
                 .orElseThrow(() -> new SpaceshipNotFoundException(id));
@@ -54,6 +59,7 @@ public class SpaceshipService {
     }
 
     @Transactional
+    @CacheEvict(cacheNames = "spaceships", key = "#id")
     public void delete(Long id) {
         if (!repository.existsById(id)){
             throw new SpaceshipNotFoundException(id);

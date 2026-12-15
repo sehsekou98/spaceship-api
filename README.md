@@ -43,8 +43,8 @@ com.example.spaceships
 - [x] Spaceship entity and repository
 - [x] CRUD endpoints with pagination
 - [x] Search by name
-- [] Centralized exception handling
-- [ ] Caching
+- [x] Centralized exception handling
+- [x] Caching
 - [ ] Logging aspect for negative IDs
 - [ ] Unit and integration tests
 - [ ] API documentation, Docker, security
@@ -66,3 +66,23 @@ com.example.spaceships
 | PUT | `/api/spaceships/{id}` | Update a ship |
 | DELETE | `/api/spaceships/{id}` | Delete a ship |
 
+## Error handling
+
+Errors follow the RFC 9457 Problem Details format.
+
+| Status | When |
+|---|---|
+| 400 | Validation fails, malformed JSON, wrong parameter type, or a missing parameter |
+| 404 | Spaceship not found |
+| 500 | Unexpected error (details are logged, never exposed)|
+
+
+## Caching
+
+Single-ship lookups (`GET /api/spaceships/{id}`) are cached with Caffeine
+(max 500 entries, 10 minute expiry).
+
+- `update` refreshes the cached entry (`@CachePut`)
+- `delete` removes it (`@CacheEvict`)
+- Paginated lists and searches are not cached, because every page/sort
+  combination is a different key and writes would make them stale.
