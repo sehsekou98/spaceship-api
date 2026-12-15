@@ -45,7 +45,7 @@ com.example.spaceships
 - [x] Search by name
 - [x] Centralized exception handling
 - [x] Caching
-- [ ] Logging aspect for negative IDs
+- [X] Logging aspect for negative IDs
 - [ ] Unit and integration tests
 - [ ] API documentation, Docker, security
 
@@ -86,3 +86,9 @@ Single-ship lookups (`GET /api/spaceships/{id}`) are cached with Caffeine
 - `delete` removes it (`@CacheEvict`)
 - Paginated lists and searches are not cached, because every page/sort
   combination is a different key and writes would make them stale.
+
+
+## Logging aspect
+
+`NegativeIdLoggingAspect` (Spring AOP, `@Before`) logs a WARN line whenever
+`SpaceshipService.findById` receives a negative id.
