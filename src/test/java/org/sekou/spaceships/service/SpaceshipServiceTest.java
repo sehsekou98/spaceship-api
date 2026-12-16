@@ -1,29 +1,29 @@
+package org.sekou.spaceships.service;
+
+
+
+import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentMatchers;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.sekou.spaceships.dto.SpaceshipRequest;
 import org.sekou.spaceships.dto.SpaceshipResponse;
 import org.sekou.spaceships.exception.SpaceshipNotFoundException;
 import org.sekou.spaceships.model.Spaceship;
 import org.sekou.spaceships.repository.SpaceshipRepository;
-import org.sekou.spaceships.service.SpaceshipService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
-import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.test.util.ReflectionTestUtils;
 
 import java.util.List;
 import java.util.Optional;
 
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
-import static org.mockito.Mockito.when;
-import static org.mockito.ArgumentMatchers.any;
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.Mockito.never;
-import static org.mockito.Mockito.verify;
 
 @ExtendWith(MockitoExtension.class)
 public class SpaceshipServiceTest {
@@ -43,21 +43,21 @@ public class SpaceshipServiceTest {
 
     @Test
     void findById_returnsShip_whenExists() {
-        when(repository.findById(1L)).thenReturn(Optional.of(ship(1L, "X-Wing")));
+        Mockito.when(repository.findById(1L)).thenReturn(Optional.of(ship(1L, "X-Wing")));
 
         SpaceshipResponse result = service.findById(1L);
 
-        assertThat(result.id()).isEqualTo(1L);
-        assertThat(result.name()).isEqualTo("X-Wing");
+        Assertions.assertThat(result.id()).isEqualTo(1L);
+        Assertions.assertThat(result.name()).isEqualTo("X-Wing");
 
 
     }
 
     @Test
     void findById_throwsNotFound_whenMissing(){
-        when(repository.findById(99L)).thenReturn(Optional.empty());
+        Mockito.when(repository.findById(99L)).thenReturn(Optional.empty());
 
-        assertThatThrownBy(() ->service.findById(99L))
+        Assertions.assertThatThrownBy(() ->service.findById(99L))
                 .isInstanceOf(SpaceshipNotFoundException.class)
                 .hasMessageContaining("99");
     }
@@ -65,19 +65,19 @@ public class SpaceshipServiceTest {
     @Test
     void searchByName_mapsEntitiesToResponses() {
         Pageable pageable = PageRequest.of(0, 10);
-        when(repository.findByNameContainingIgnoreCase("wing", pageable))
+        Mockito.when(repository.findByNameContainingIgnoreCase("wing", pageable))
                 .thenReturn(new PageImpl<>(List.of(ship(1L, "X-Wing"))));
 
         Page<SpaceshipResponse> result = service.searchByName("wing", pageable);
 
-        assertThat(result.getContent())
+        Assertions.assertThat(result.getContent())
                 .extracting(SpaceshipResponse::name)
                 .containsExactly("X-Wing");
     }
 
     @Test
     void create_savesShipAndReturnsGeneratedId() {
-        when(repository.save(any(Spaceship.class))).thenAnswer(invocation -> {
+        Mockito.when(repository.save(ArgumentMatchers.any(Spaceship.class))).thenAnswer(invocation -> {
             Spaceship saved = invocation.getArgument(0);
             ReflectionTestUtils.setField(saved,"id",10L);
             return saved;
@@ -86,49 +86,49 @@ public class SpaceshipServiceTest {
         SpaceshipResponse result = service.create(
                 new SpaceshipRequest("Death Star", "Star Wars", "Battle station"));
 
-        assertThat(result.id()).isEqualTo(10L);
-        assertThat(result.name()).isEqualTo("Death Star");
+        Assertions.assertThat(result.id()).isEqualTo(10L);
+        Assertions.assertThat(result.name()).isEqualTo("Death Star");
     }
 
     @Test
     void update_changeFields_whenShipExists() {
         Spaceship existing = ship(1L, "X-Wing");
-        when(repository.findById(1L)).thenReturn(Optional.of(existing));
-        when(repository.save(any(Spaceship.class)))
+        Mockito.when(repository.findById(1L)).thenReturn(Optional.of(existing));
+        Mockito.when(repository.save(ArgumentMatchers.any(Spaceship.class)))
                 .thenAnswer(invocation -> invocation.getArgument(0));
 
         SpaceshipResponse result = service.update(
                 1L, new SpaceshipRequest("X-Wing T-65", "Star Wars", "Updated"));
 
-        assertThat(result.name()).isEqualTo("X-Wing T-65");
-        assertThat(existing.getDescription()).isEqualTo("Updated");
+        Assertions.assertThat(result.name()).isEqualTo("X-Wing T-65");
+        Assertions.assertThat(existing.getDescription()).isEqualTo("Updated");
     }
     @Test
     void update_throwsNotFound_andSaveNothing_whenMissing(){
-        when(repository.findById(99L)).thenReturn(Optional.empty());
+        Mockito.when(repository.findById(99L)).thenReturn(Optional.empty());
 
-        assertThatThrownBy(() ->service.update(
-                99L, new SpaceshipRequest("Ghost", "Nowhere", null)))
-        .isInstanceOf(SpaceshipNotFoundException.class);
+        Assertions.assertThatThrownBy(() ->service.update(
+                        99L, new SpaceshipRequest("Ghost", "Nowhere", null)))
+                .isInstanceOf(SpaceshipNotFoundException.class);
 
-        verify(repository, never()).save(any());
+        Mockito.verify(repository, Mockito.never()).save(ArgumentMatchers.any());
     }
 
     @Test
     void delete_removesShip_whenItExists() {
-        when(repository.existsById(1L)).thenReturn(true);
+        Mockito.when(repository.existsById(1L)).thenReturn(true);
 
         service.delete(1L);
-        verify(repository).deleteById(1L);
+        Mockito.verify(repository).deleteById(1L);
     }
 
     @Test
     void delete_throwNotFound_andDeletedNothing_whenMissing(){
-        when(repository.existsById(99L)).thenReturn(false);
+        Mockito.when(repository.existsById(99L)).thenReturn(false);
 
-        assertThatThrownBy(() ->service.delete(99L))
-        .isInstanceOf(SpaceshipNotFoundException.class);
-        verify(repository, never()).deleteById(any());
+        Assertions.assertThatThrownBy(() ->service.delete(99L))
+                .isInstanceOf(SpaceshipNotFoundException.class);
+        Mockito.verify(repository, Mockito.never()).deleteById(ArgumentMatchers.any());
     }
 
 }
