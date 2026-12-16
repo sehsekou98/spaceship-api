@@ -20,6 +20,7 @@ public class SpaceshipController {
     private final SpaceshipService service;
 
     public SpaceshipController(SpaceshipService service) {
+
         this.service = service;
     }
 
