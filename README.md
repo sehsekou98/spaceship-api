@@ -45,7 +45,7 @@ com.example.spaceships
 - [x] Search by name
 - [x] Centralized exception handling
 - [x] Caching
-- [X] Logging aspect for negative IDs
+- [x] Logging aspect for negative IDs
 - [ ] Unit and integration tests
 - [ ] API documentation, Docker, security
 
