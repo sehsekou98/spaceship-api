@@ -46,7 +46,7 @@ com.example.spaceships
 - [x] Centralized exception handling
 - [x] Caching
 - [x] Logging aspect for negative IDs
-- [ ] Unit and integration tests
+- [x] Unit and integration tests
 - [ ] API documentation, Docker, security
 
 ## Running the tests
@@ -92,3 +92,13 @@ Single-ship lookups (`GET /api/spaceships/{id}`) are cached with Caffeine
 
 `NegativeIdLoggingAspect` (Spring AOP, `@Before`) logs a WARN line whenever
 `SpaceshipService.findById` receives a negative id.
+
+
+## Tests
+
+- `SpaceshipServiceTest`: business logic with a mocked repository
+- `NegativeIdLoggingAspectTest`: the aspect in isolation
+- `SpaceshipApiTest`: full application tests with MockMvc, H2 and Flyway
+  (endpoints, error responses, aspect and cache behavior)
+
+Run them with `./mvnw test`.
