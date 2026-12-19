@@ -47,6 +47,8 @@ com.example.spaceships
 - [x] Caching
 - [x] Logging aspect for negative IDs
 - [x] Unit and integration tests
+- [x] API documentation (Swagger UI)
+- [x] Docker
 - [ ] API documentation, Docker, security
 
 ## Running the tests
