@@ -104,3 +104,16 @@ Single-ship lookups (`GET /api/spaceships/{id}`) are cached with Caffeine
   (endpoints, error responses, aspect and cache behavior)
 
 Run them with `./mvnw test`.
+
+## API documentation
+
+With the app running, open http://localhost:8080/swagger-ui.html
+(raw OpenAPI JSON at /v3/api-docs).
+
+## Running with Docker
+
+```bash
+docker compose up --build
+```
+
+The API is available at http://localhost:8080.
