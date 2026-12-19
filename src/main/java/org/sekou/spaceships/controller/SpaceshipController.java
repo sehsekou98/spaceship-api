@@ -7,6 +7,7 @@ import jakarta.validation.Valid;
 import org.sekou.spaceships.dto.SpaceshipRequest;
 import org.sekou.spaceships.dto.SpaceshipResponse;
 import org.sekou.spaceships.service.SpaceshipService;
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
@@ -29,7 +30,7 @@ public class SpaceshipController {
 
     @GetMapping
     public Page<SpaceshipResponse> findAll(
-            @PageableDefault(size = 10, sort = "id") Pageable pageable ) {
+       @ParameterObject @PageableDefault(size = 10, sort = "id") Pageable pageable ) {
         return service.findAll(pageable);
     }
     @Operation(summary = "Get a spaceship by id")
@@ -43,6 +44,7 @@ public class SpaceshipController {
     @GetMapping("/search")
     public Page<SpaceshipResponse> search(
             @RequestParam String name,
+            @ParameterObject
             @PageableDefault(size = 10, sort = "id") Pageable pageable) {
         return service.searchByName(name, pageable);
     }
