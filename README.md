@@ -117,3 +117,17 @@ docker compose up --build
 ```
 
 The API is available at http://localhost:8080.
+
+## Security
+
+- `GET` endpoints and the Swagger docs are public.
+- `POST`, `PUT` and `DELETE` require HTTP Basic authentication with the `ADMIN` role.
+- Credentials come from the environment variables `APP_ADMIN_USERNAME` and
+  `APP_ADMIN_PASSWORD`. The defaults (`admin` / ``) are for **local
+  development only**. Always override them when deploying.
+
+Example:
+
+```bash
+curl -u admin:admin123 -X DELETE http://localhost:8080/api/spaceships/1
+```
