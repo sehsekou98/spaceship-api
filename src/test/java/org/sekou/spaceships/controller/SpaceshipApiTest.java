@@ -12,10 +12,12 @@ import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc; 
 import org.springframework.cache.Cache;
 import org.springframework.cache.CacheManager;
 import org.springframework.http.MediaType;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.anonymous;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -28,6 +30,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest
 @AutoConfigureMockMvc
 @Transactional
+@WithMockUser(roles = "ADMIN")
 @ExtendWith(OutputCaptureExtension.class)
 class SpaceshipApiTest {
 
@@ -182,5 +185,31 @@ class SpaceshipApiTest {
         mockMvc.perform(delete("/api/spaceships/1")).andExpect(status().isNoContent());
 
         assertThat(cache().get(1L, SpaceshipResponse.class)).isNull();
+    }
+
+    // --- Security ---
+
+
+    @Test
+    void create_withoutLogin_returns401() throws Exception {
+        mockMvc.perform(post("/api/spaceships")
+                        .with(anonymous())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(VALID_BODY))
+                .andExpect(status().isUnauthorized())
+                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON));
+    }
+
+    @Test
+    @WithMockUser(roles = "USER")
+    void delete_withoutAdminRole_returns403() throws Exception {
+        mockMvc.perform(delete("/api/spaceships/1"))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void read_withoutLogin_isAllowed() throws Exception {
+        mockMvc.perform(get("/api/spaceships/1").with(anonymous()))
+                .andExpect(status().isOk());
     }
 }
