@@ -49,7 +49,7 @@ com.example.spaceships
 - [x] Unit and integration tests
 - [x] API documentation (Swagger UI)
 - [x] Docker
-- [ ] API documentation, Docker, security
+- [x] API documentation, Docker, security
 
 ## Running the tests
 
