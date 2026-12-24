@@ -2,6 +2,8 @@
 
 REST API FOR MANAGING spaceships from TV series and movies (e.g. X-Wing, USS Enterprise). Build with Spring Boot.
 
+![CI](https://github.com/sehsekou98/spaceship-api/actions/workflows/ci.yml/badge.svg)
+
 ## Tech stack
 
 - Java 21 (LTS)
