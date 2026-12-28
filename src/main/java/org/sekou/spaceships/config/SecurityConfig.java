@@ -29,6 +29,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/api/spaceships/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/api/spaceships/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/api/spaceships/**").hasRole("ADMIN")
+                        .requestMatchers("/actuator/health", "/actuator/health/**").permitAll()
                         .anyRequest().authenticated())
                 .httpBasic(basic -> basic.authenticationEntryPoint(errorHandler))
                 .exceptionHandling(ex -> ex

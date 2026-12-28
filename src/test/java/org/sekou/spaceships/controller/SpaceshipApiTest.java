@@ -212,4 +212,11 @@ class SpaceshipApiTest {
         mockMvc.perform(get("/api/spaceships/1").with(anonymous()))
                 .andExpect(status().isOk());
     }
+
+    @Test
+    void health_isPublicAndUp() throws Exception {
+        mockMvc.perform(get("/actuator/health").with(anonymous()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("UP"));
+    }
 }
